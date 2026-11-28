@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}FlavorShare | Saved Recipes{% endblock %}
+
+{% block content %}
+<section class="recipes-page">
+    <div class="container">
+        <div class="recipes-hero">
+            <h1>Saved Recipes</h1>
+            <p>Your bookmarked favorites, all in one place.</p>
+        </div>
+
+        <div class="recipe-grid">
+            {% for recipe in saved %}
+            <a href="{{ url_for('recipe_detail', recipe_id=recipe['id']) }}" class="recipe-card-link">
+                <article class="recipe-card">
+                    <h3>{{ recipe['title'] }}</h3>
+                    <p>{{ recipe['description'] }}</p>
+                    <div class="recipe-meta">
+                        <span>Time: {{ recipe['cooking_time'] }}</span>
+                        <span>Difficulty: {{ recipe['difficulty'] }}</span>
+                    </div>
+                </article>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

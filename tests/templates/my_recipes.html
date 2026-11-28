@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}FlavorShare | My Recipes{% endblock %}
+
+{% block content %}
+<section class="recipes-page">
+    <div class="container">
+        <div class="recipes-hero">
+            <h1>My Recipes</h1>
+            <p>Recipes you created and shared with FlavorShare.</p>
+        </div>
+
+        <div class="recipe-grid">
+            {% for recipe in recipes %}
+            <a href="{{ url_for('recipe_detail', recipe_id=recipe['id']) }}" class="recipe-card-link">
+                <article class="recipe-card">
+                    <h3>{{ recipe['title'] }}</h3>
+                    <p>{{ recipe['description'] }}</p>
+                </article>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

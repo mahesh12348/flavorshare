@@ -1,0 +1,2 @@
+-- FlavorShare database schema placeholder
+-- Database setup will be added in a future stage.

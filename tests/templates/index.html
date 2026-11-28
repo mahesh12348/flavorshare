@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}FlavorShare | Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <p class="eyebrow">Share, discover, and savor</p>
+            <h1>Cook, share, and inspire with FlavorShare</h1>
+            <p class="hero-description">
+                Discover delicious recipes, save your favorites, and connect with food lovers from around the world.
+            </p>
+            <div class="hero-actions">
+                <a href="{{ url_for('recipes') }}" class="btn btn-primary">Explore Recipes</a>
+                <a href="#" class="btn btn-secondary">Join the Community</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <h3>Featured Recipe</h3>
+            <p>Spicy Garlic Pasta</p>
+            <span>Quick • Comforting • Family Favorite</span>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <h2>Why FlavorShare?</h2>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <h3>Easy Sharing</h3>
+                <p>Upload your favorite dishes and share them with the community in just a few steps.</p>
+            </article>
+            <article class="feature-card">
+                <h3>Fresh Inspiration</h3>
+                <p>Browse recipes from different cuisines and discover new ideas for every meal.</p>
+            </article>
+            <article class="feature-card">
+                <h3>Simple Experience</h3>
+                <p>Enjoy a clean, beginner-friendly platform designed for food lovers of all levels.</p>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

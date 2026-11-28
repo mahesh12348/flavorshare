@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}FlavorShare | Recipes{% endblock %}
+
+{% block content %}
+<section class="recipes-page">
+    <div class="container">
+        <div class="recipes-hero">
+            <h1>Recipes</h1>
+            <p>Browse a selection of easy, inspiring dishes shared by the FlavorShare community.</p>
+        </div>
+
+        <form method="get" class="search-bar">
+            <input type="text" name="q" placeholder="Search recipes" value="{{ query }}">
+            <select name="category">
+                <option value="" {% if not category %}selected{% endif %}>All Categories</option>
+                <option value="Italian" {% if category == 'Italian' %}selected{% endif %}>Italian</option>
+                <option value="Mexican" {% if category == 'Mexican' %}selected{% endif %}>Mexican</option>
+                <option value="Asian" {% if category == 'Asian' %}selected{% endif %}>Asian</option>
+                <option value="Dessert" {% if category == 'Dessert' %}selected{% endif %}>Dessert</option>
+                <option value="General" {% if category == 'General' %}selected{% endif %}>General</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        <div class="recipe-grid">
+            {% for recipe in recipes %}
+            <a href="{{ url_for('recipe_detail', recipe_id=recipe['id']) }}" class="recipe-card-link">
+                <article class="recipe-card">
+                    {% if recipe['image_filename'] %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ recipe['image_filename']) }}" alt="{{ recipe['title'] }}" class="recipe-image">
+                    {% endif %}
+                    <h3>{{ recipe['title'] }}</h3>
+                    <p>{{ recipe['description'] }}</p>
+                    <div class="recipe-meta">
+                        <span>Time: {{ recipe['cooking_time'] }}</span>
+                        <span>Difficulty: {{ recipe['difficulty'] }}</span>
+                    </div>
+                </article>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

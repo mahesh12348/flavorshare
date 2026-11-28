@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}FlavorShare | Add Recipe{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="container auth-card">
+        <h1>Add a new recipe</h1>
+        <p>Share your favorite dish with the FlavorShare community.</p>
+
+        {% if error %}
+        <div class="auth-message error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" class="auth-form">
+            <label for="title">Recipe Name</label>
+            <input type="text" id="title" name="title" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" required></textarea>
+
+            <label for="cooking_time">Cooking Time</label>
+            <input type="text" id="cooking_time" name="cooking_time" required>
+
+            <label for="difficulty">Difficulty</label>
+            <input type="text" id="difficulty" name="difficulty" required>
+
+            <label for="category">Category / Cuisine</label>
+            <input type="text" id="category" name="category" placeholder="Italian, Mexican, Dessert...">
+
+            <label for="image">Recipe Image (JPG, JPEG, PNG, or WEBP, max 2MB)</label>
+            <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            <div id="imagePreviewContainer" class="image-preview-wrapper" hidden>
+                <img id="recipeImagePreview" alt="Recipe image preview" class="recipe-preview-image">
+            </div>
+
+            <label for="ingredients">Ingredients</label>
+            <textarea id="ingredients" name="ingredients" rows="4" required></textarea>
+
+            <label for="instructions">Preparation Steps</label>
+            <textarea id="instructions" name="instructions" rows="5" required></textarea>
+
+            <button type="submit" class="btn btn-primary">Save Recipe</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

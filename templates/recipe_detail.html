@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}FlavorShare | {{ recipe['title'] }}{% endblock %}
+
+{% block content %}
+<section class="recipe-detail-page">
+    <div class="container">
+        <div class="recipe-detail-card">
+            {% if recipe['image_filename'] %}
+            <img src="{{ url_for('static', filename='uploads/' ~ recipe['image_filename']) }}" alt="{{ recipe['title'] }}" class="recipe-image detail-image">
+            {% endif %}
+            <h1>{{ recipe['title'] }}</h1>
+            <p>{{ recipe['description'] }}</p>
+
+            <div class="detail-meta">
+                <span>Cooking Time: {{ recipe['cooking_time'] }}</span>
+                <span>Difficulty: {{ recipe['difficulty'] }}</span>
+                <span>Category: {{ recipe['category'] or 'General' }}</span>
+                <span>Likes: {{ like_count }}</span>
+            </div>
+
+            {% if user %}
+            <div class="recipe-actions">
+                <form method="post" action="{{ url_for('toggle_like', recipe_id=recipe['id']) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-secondary">{% if user_has_liked %}Unlike{% else %}Like{% endif %}</button>
+                </form>
+                <form method="post" action="{{ url_for('toggle_favorite', recipe_id=recipe['id']) }}" style="display:inline;">
+                    <button type="submit" class="btn btn-secondary">{% if user_has_saved %}Unsave{% else %}Save{% endif %}</button>
+                </form>
+                <a href="{{ url_for('share_recipe', recipe_id=recipe['id']) }}" class="btn btn-secondary">Share / Copy Link</a>
+            </div>
+            {% endif %}
+
+            <div class="detail-section">
+                <h2>Ingredients</h2>
+                <ul>
+                    {% for ingredient in recipe['ingredients'].splitlines() %}
+                    {% if ingredient %}
+                    <li>{{ ingredient }}</li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="detail-section">
+                <h2>Preparation Steps</h2>
+                <ol>
+                    {% for step in recipe['instructions'].splitlines() %}
+                    {% if step %}
+                    <li>{{ step }}</li>
+                    {% endif %}
+                    {% endfor %}
+                </ol>
+            </div>
+
+            <div class="detail-section">
+                <h2>Comments</h2>
+                {% if user %}
+                <form method="post" action="{{ url_for('add_comment', recipe_id=recipe['id']) }}" class="comment-form">
+                    <textarea name="comment" rows="3" required></textarea>
+                    <button type="submit" class="btn btn-primary">Post Comment</button>
+                </form>
+                {% else %}
+                <p>Please log in to comment.</p>
+                {% endif %}
+                {% for comment in comments %}
+                <div class="comment-card">
+                    <strong>{{ comment['username'] }}</strong>
+                    <p>{{ comment['comment'] }}</p>
+                    <small>{{ comment['created_at'] }}</small>
+                </div>
+                {% endfor %}
+            </div>
+
+            <a href="{{ url_for('recipes') }}" class="back-link">← Back to Recipes</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
