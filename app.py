@@ -19,8 +19,8 @@ def get_db_connection():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
-Flask>=3.0,<4.0
-gunicorn
+
+
 
 def init_db():
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
